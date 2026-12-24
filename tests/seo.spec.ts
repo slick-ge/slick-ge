@@ -1,12 +1,16 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readdirSync } from 'node:fs';
+
+// New posts are picked up from the content folder, so adding one needs no test edit.
+const blogPosts = readdirSync('src/content/blog').filter(file => file.endsWith('.md')).map(file => `/blog/${file.slice(0, -3)}/`);
 
 const contentPaths = [
   '/', '/about/',
   '/services/ci-cd/', '/services/code-secrets-security/',
   '/services/workflow-automation/', '/services/cloud-infrastructure/',
   '/guides/ci-cd-handover-checklist/',
-  '/blog/', '/blog/hetzner-object-storage-terraform-backend/',
+  '/blog/', ...blogPosts,
 ];
 
 test('previous English URLs redirect to the unprefixed pages', async ({ page }) => {

@@ -30,7 +30,7 @@ SEO checks also cover metadata, structured data, sitemap, robots and internal li
 
 ## SEO and content
 
-See [implementation status and remaining deployment/account tasks](docs/seo-implementation.md). Service pages use `src/data/services.ts`; the CI/CD guide and downloadable checklist share `src/data/handover.ts`. Sitemap and robots are generated at build time using `SITE_URL` and `BASE_PATH`. Shared metadata and structured data live in `src/layouts/BaseLayout.astro` and `src/lib/seo.ts`.
+Service pages use `src/data/services.ts`; the CI/CD guide and downloadable checklist share `src/data/handover.ts`. Sitemap and robots are generated at build time using `SITE_URL` and `BASE_PATH`. Shared metadata and structured data live in `src/layouts/BaseLayout.astro` and `src/lib/seo.ts`.
 
 ## Container
 
