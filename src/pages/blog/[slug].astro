@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sitePath } from '../../lib/urls';
+import '../../styles/editorial.css';
+export async function getStaticPaths() {
+  return (await getCollection('blog')).map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date } = post.data;
+---
+<BaseLayout title={`${title} | Slick`} description={description} pageKind="guide" breadcrumbs={[
+  { name: 'Home', href: sitePath('') }, { name: 'Blog', href: sitePath('blog/') }, { name: title, href: sitePath(`blog/${post.id}/`) },
+]}>
+  <article class="container editorial">
+    <header class="editorial-hero">
+      <p class="eyebrow">BLOG</p>
+      <h1>{title}</h1>
+      <p class="editorial-lead">{description}</p>
+      <p class="editorial-byline">By <a href={sitePath('about/')}>Aleksandre Ghvineria</a> · <time datetime={date.toISOString()}>{date.toLocaleDateString('en-GB', { dateStyle: 'long' })}</time></p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</BaseLayout>

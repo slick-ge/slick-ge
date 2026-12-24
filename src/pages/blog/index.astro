@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pageBreadcrumb } from '../../lib/seo';
+import { sitePath } from '../../lib/urls';
+import '../../styles/editorial.css';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<BaseLayout title="Blog | Slick" description="Notes on my homelab, infrastructure and architectural decisions." pageKind="guide" breadcrumbs={pageBreadcrumb('Blog', 'blog/')}>
+  <div class="container editorial">
+    <header class="editorial-hero">
+      <p class="eyebrow">BLOG</p>
+      <h1>Homelab and architecture notes</h1>
+      <p class="editorial-lead">How I build, run and decide things in my homelab and in delivery work.</p>
+    </header>
+    <div class="editorial-cards">
+      {posts.map(post => <a class="editorial-card surface-small" href={sitePath(`blog/${post.id}/`)}>
+        <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('en-GB', { dateStyle: 'long' })}</time>
+        <h2>{post.data.title}</h2>
+        <p>{post.data.description}</p>
+      </a>)}
+    </div>
+  </div>
+</BaseLayout>
