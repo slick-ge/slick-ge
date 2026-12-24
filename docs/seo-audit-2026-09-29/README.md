@@ -6,7 +6,7 @@ Audit date: **29 September 2026**. Live HTTP, browser, resource and lab checks w
 
 Owner input: prioritize **international clients in English**. “Both” is interpreted as **scoped implementation projects and ongoing support**. Availability, hours, response commitments, pricing and detailed engagement terms are **undecided and deferred at the owner’s request**. Omit them from public copy and structured data; they do not block the remaining work.
 
-Evidence: [crawl, headers, resource checks, browser checks and Lighthouse results](evidence.json). Ready-to-use proposals: [sitemap.xml](sitemap.xml), [robots.txt](robots.txt), [homepage JSON-LD](homepage.jsonld), [About JSON-LD](about.jsonld), [future CI/CD page JSON-LD](ci-cd-service.jsonld). These files are examples in this audit directory, not published assets.
+Evidence: crawl, headers, resource checks, browser checks and Lighthouse results (the raw capture was removed from the repository). Ready-to-use proposals: [sitemap.xml](sitemap.xml), [robots.txt](robots.txt), [homepage JSON-LD](homepage.jsonld), [About JSON-LD](about.jsonld), [future CI/CD page JSON-LD](ci-cd-service.jsonld). These files are examples in this audit directory, not published assets.
 
 ## A. Executive Summary
 
