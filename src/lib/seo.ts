@@ -10,11 +10,11 @@ export const indexablePaths = [
 ];
 
 export interface Breadcrumb { name: string; href: string; }
-export type PageKind = 'home' | 'about' | 'service' | 'guide';
+export type PageKind = 'home' | 'about' | 'service' | 'guide' | 'article';
 
-export function pageSchema({ site, canonical, title, description, kind, breadcrumbs = [], service }: {
+export function pageSchema({ site, canonical, title, description, kind, breadcrumbs = [], service, published, headline }: {
   site: URL; canonical: string; title: string; description: string;
-  kind: PageKind; breadcrumbs?: Breadcrumb[]; service?: ServicePage;
+  kind: PageKind; breadcrumbs?: Breadcrumb[]; service?: ServicePage; published?: Date; headline?: string;
 }) {
   const root = absoluteUrl('', site);
   const personId = `${root}#person`;
@@ -43,6 +43,15 @@ export function pageSchema({ site, canonical, title, description, kind, breadcru
   ];
   if (kind === 'about') page.mainEntity = { '@id': personId };
   if (kind === 'guide') page.author = { '@id': personId };
+  if (kind === 'article') {
+    if (!published) throw new Error('Article pages need a published date for structured data.');
+    graph.push({
+      '@type': 'Article', '@id': `${canonical}#article`, headline: headline ?? title, description,
+      datePublished: published.toISOString(),
+      author: { '@id': personId }, publisher: { '@id': personId },
+      mainEntityOfPage: { '@id': page['@id'] }, image: person.image, inLanguage: 'en',
+    });
+  }
   if (kind === 'home') {
     graph.push(...servicePages.map(serviceNode));
     page.mainEntity = servicePages.map(item => ({ '@id': `${root}#service-${item.id}` }));

@@ -15,7 +15,7 @@ const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.dat
     </header>
     <div class="editorial-cards">
       {posts.map(post => <a class="editorial-card surface-small" href={sitePath(`blog/${post.id}/`)}>
-        <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('en-GB', { dateStyle: 'long' })}</time>
+        <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}</time>
         <h2>{post.data.title}</h2>
         <p>{post.data.description}</p>
       </a>)}

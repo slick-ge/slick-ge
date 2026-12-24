@@ -342,6 +342,14 @@ If not try to trace back the steps to check if you missed something.
 If you see correct output, then hooray!
 Also, if you take a closer look, you can see that the `hcloud` provider is not used in the new `main.tf`, but we still got the data.
 
+## A note on state locking
+
+This setup has **no state locking**. Two `apply` runs started at the same time can overwrite each other's changes and corrupt the state.
+
+The S3 backend can lock natively with `use_lockfile = true`, which relies on S3 conditional writes (`If-None-Match`). I did not enable it here because Hetzner does not clearly document support for it: its [supported actions](https://docs.hetzner.com/storage/object-storage/supported-actions) page lists "Conditional PUT/DELETE operations on versioned Buckets" under notable exceptions, which hints that conditional writes may not work on versioned buckets, and it says nothing about `If-None-Match` on `PutObject`. Do not rely on it unless you have tested it against your own bucket with two concurrent runs.
+
+Until you have verified it, treat concurrent applies as unsafe and serialise them, for example with a CI concurrency group, so only one job touches a given state at a time.
+
 ## Conclusion
 
 You've successfully set up Hetzner Object Storage as a Terraform backend and learned how to share state between projects. This approach helps you manage infrastructure more efficiently and keeps your Terraform states centralized. You can now use this setup for your own projects and teams.

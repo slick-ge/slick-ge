@@ -5,5 +5,5 @@ import { sitePath } from '../../../lib/urls';
 export function getStaticPaths() {
   return servicePages.map(service => ({ params: { slug: service.slug } }));
 }
-return Astro.redirect(sitePath(`services/${Astro.params.slug}/`), 301);
+return Astro.redirect(sitePath(`services/${Astro.params.slug}/`));
 ---

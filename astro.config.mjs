@@ -5,6 +5,7 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   output: 'static',
   trailingSlash: 'always',
+  markdown: { shikiConfig: { theme: 'github-dark-high-contrast' } },
   vite: {
     server: {
       watch: {
