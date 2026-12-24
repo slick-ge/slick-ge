@@ -48,6 +48,7 @@ for (const path of contentPaths.filter(path => path !== '/')) {
     if (path.startsWith('/blog/') && path !== '/blog/') {
       const article = graph.find((item: { '@type': string }) => item['@type'] === 'Article');
       expect(article.mainEntityOfPage['@id']).toBe(webPage['@id']);
+      await expect(page.locator('.copy-button')).toHaveCount(await page.locator('.prose pre').count());
       expect(article.headline).toBe(await page.locator('h1').innerText());
       expect(article.datePublished).toBe(await page.locator('time').first().getAttribute('datetime'));
     }

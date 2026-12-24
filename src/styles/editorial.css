@@ -49,3 +49,7 @@
 .prose pre { padding: 20px; overflow-x: auto; border-radius: 12px; font-size: .85rem; line-height: 1.6; }
 .prose :not(pre) > code { font-size: .9em; }
 .prose blockquote { padding-left: 20px; border-left: 3px solid var(--accent-strong, currentColor); }
+.code-block { position: relative; margin-top: 20px; }
+.prose .code-block pre { margin-top: 0; }
+.copy-button { position: absolute; top: 8px; right: 8px; min-height: 28px; padding: 2px 10px; border: 1px solid #8b949e; border-radius: 8px; background: #0a0c10; color: #f0f3f6; font: inherit; font-size: .8rem; cursor: pointer; }
+.copy-button:hover, .copy-button:focus-visible { background: #272b33; }
