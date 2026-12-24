@@ -50,8 +50,6 @@ Set the repository Actions secret `BW_ACCESS_TOKEN` with access to the two Bitwa
 
 Publish `dist/` to a static host such as Cloudflare Pages. `SITE_URL` sets the canonical origin at build time. `BASE_PATH` supports subpath hosting (for example `/slick-ge/`, including the trailing slash). The container serves from `/`; using a container subpath would require matching NGINX configuration. Redirects and response headers are configured by the host. GitHub Pages has commercial-use restrictions; check its policy before using it for this company website.
 
-See [the brief](docs/website-brief.md) for the agreed scope.
-
 ## GitHub Pages deployment
 
 Pushes to main also deploy the static site to GitHub Pages with `slick.ge` as its custom domain. See [DNS and HTTPS setup](docs/github-pages.md) for the records to configure.
