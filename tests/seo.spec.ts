@@ -6,10 +6,11 @@ const contentPaths = [
   '/services/ci-cd/', '/services/code-secrets-security/',
   '/services/workflow-automation/', '/services/cloud-infrastructure/',
   '/guides/ci-cd-handover-checklist/',
+  '/blog/', '/blog/hetzner-object-storage-terraform-backend/',
 ];
 
 test('previous English URLs redirect to the unprefixed pages', async ({ page }) => {
-  for (const path of contentPaths) {
+  for (const path of contentPaths.filter(path => !path.startsWith('/blog/'))) { // blog is new: no legacy /en URLs
     await page.goto(`/en${path}`);
     await expect(page).toHaveURL(path);
     await expect(page.locator('h1')).toBeVisible();
@@ -43,6 +44,12 @@ for (const path of contentPaths.filter(path => path !== '/')) {
       expect(service.url).toBe(webPage.url);
       expect(webPage.mainEntity['@id']).toBe(service['@id']);
       expect(service).not.toHaveProperty('offers');
+    }
+    if (path.startsWith('/blog/') && path !== '/blog/') {
+      const article = graph.find((item: { '@type': string }) => item['@type'] === 'Article');
+      expect(article.mainEntityOfPage['@id']).toBe(webPage['@id']);
+      expect(article.headline).toBe(await page.locator('h1').innerText());
+      expect(article.datePublished).toBe(await page.locator('time').first().getAttribute('datetime'));
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();

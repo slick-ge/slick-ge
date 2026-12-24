@@ -16,8 +16,10 @@ interface Props {
   pageKind?: PageKind;
   breadcrumbs?: Breadcrumb[];
   service?: ServicePage;
+  published?: Date;
+  headline?: string;
 }
-const { locale = 'en', noindex = false, pageKind, breadcrumbs = [], service } = Astro.props;
+const { locale = 'en', noindex = false, pageKind, breadcrumbs = [], service, published, headline } = Astro.props;
 const t = translator(locale);
 const { title = t('meta.title'), description = t('meta.description') } = Astro.props;
 if (!Astro.site) throw new Error('Set Astro site for canonical and structured-data URLs.');
@@ -25,7 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const portrait = absoluteUrl('aleksandre-ghvineria.jpeg', Astro.site);
 const structuredData = !noindex && pageKind ? pageSchema({
   site: Astro.site, canonical: canonical.href, title, description,
-  kind: pageKind, breadcrumbs, service,
+  kind: pageKind, breadcrumbs, service, published, headline,
 }) : undefined;
 ---
 <!doctype html>
